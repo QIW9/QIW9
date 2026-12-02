@@ -2,7 +2,7 @@
 
 ### About me
 
-- Currently passionate about **Cloud Native** and **AI**
+- Currently passionate about **Cloud Native** and **AI Inference**
 - Love **open source** — I enjoy turning ideas into code that actually runs
 - Also a fan of **Japanese anime**, **Vocaloid** music, and **Touhou Project**
 
