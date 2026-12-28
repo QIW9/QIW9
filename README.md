@@ -9,11 +9,6 @@
   <img align="left" alt="">
 </picture>
 
-<p><picture>
-  <source media="(min-width: 960px) and (max-width: 1060px), (min-width: 672px) and (max-width: 715px)" srcset="./assets/readme/hakurei-shrine.png" width="112">
-  <source media="(min-width: 922px) and (max-width: 959px), (min-width: 634px) and (max-width: 671px)" srcset="./assets/readme/hakurei-shrine.png" width="220">
-  <img width="182" src="./assets/readme/hakurei-shrine.png" alt="Pixel art of Reimu Hakurei at Hakurei Shrine under a clear blue sky">
-</picture></p>
 
 Hi 👋 I’m **QIW9**, a developer based in Shenzhen.
 
