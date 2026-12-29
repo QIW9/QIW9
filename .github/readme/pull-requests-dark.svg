@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="350" height="389" viewBox="0 0 350 389" role="img" aria-labelledby="title">
-<title id="title">Public pull requests · 32 merged · 20 open</title>
+<title id="title">Public pull requests · 33 merged · 19 open</title>
 <style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:13px;font-weight:600;fill:#f0f6fc}.stat{font-size:12px;font-weight:400;fill:#b1bac4;font-variant-numeric:tabular-nums}</style>
 <rect x=".5" y=".5" width="349" height="376" rx="9" fill="#0d1117" stroke="#30363d"/>
 <text x="16" y="26">Pull requests</text>
 <circle cx="176" cy="22" r="4" fill="#bc8cff"/>
-<text class="stat" x="186" y="26">32 merged</text>
+<text class="stat" x="186" y="26">33 merged</text>
 <circle cx="277" cy="22" r="4" fill="#3fb950"/>
-<text class="stat" x="287" y="26">20 open</text>
+<text class="stat" x="287" y="26">19 open</text>
 <path stroke="#30363d" d="M16 41.5H334"/>
 <clipPath id="icon"><rect width="24" height="24" rx="5"/></clipPath>
 <clipPath id="bar"><rect width="283" height="5" rx="2.5"/></clipPath>
@@ -24,11 +24,11 @@
 <rect width="24" height="24" fill="white" rx="5"/>
 <image width="24" height="24" clip-path="url(#icon)" data-url="https://avatars.githubusercontent.com/u/223222708?s=56&amp;v=4" href="data:image/jpeg;base64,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"/>
 <text x="35" y="11">data-juicer</text>
-<text x="318" y="11" text-anchor="end" class="stat">4 merged · 9 open</text>
+<text x="318" y="11" text-anchor="end" class="stat">5 merged · 8 open</text>
 <g transform="translate(35 19)" clip-path="url(#bar)">
 <rect width="283" height="5" fill="#262d36"/>
 <rect width="204.39" height="5" fill="#3fb950"/>
-<rect width="62.89" height="5" fill="#bc8cff"/>
+<rect width="78.61" height="5" fill="#bc8cff"/>
 </g></g>
 <g transform="translate(16 126)">
 <rect width="24" height="24" fill="white" rx="5"/>
