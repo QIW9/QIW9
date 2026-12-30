@@ -8,9 +8,11 @@ from xml.etree import ElementTree
 import profile
 
 
-def pull(number, state="OPEN", repo="org/project", visibility="PUBLIC"):
+def pull(number, state="OPEN", repo="org/project", visibility="PUBLIC", *,
+         created_at="2026-01-01T00:00:00Z", merged_at=None):
     return {
         "number": number, "state": state,
+        "createdAt": created_at, "mergedAt": (merged_at or created_at) if state == "MERGED" else None,
         "repository": {"nameWithOwner": repo, "visibility": visibility,
                        "owner": {"avatarUrl": "https://avatars.githubusercontent.com/u/1"}},
     }
@@ -31,6 +33,17 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(set(groups), {"org/project", "another/project"})
         self.assertEqual(set(groups["org/project"]), {1, 5})
         self.assertEqual(profile.counts(groups["org/project"]), (1, 1))
+
+    def test_sample_repositories_are_excluded_before_counting(self):
+        pages = [
+            page(pull(1, "MERGED", "apache/dubbo-go-samples"), pull(2, repo="org/Sample"), more=True),
+            page(pull(3, repo="org/samples_app"), pull(4, repo="org/sdk.sample"),
+                 pull(5, "MERGED", "samples/core"), pull(6, repo="org/sampler")),
+        ]
+        groups = profile.public_pulls(pages)
+        self.assertEqual(set(groups), {"samples/core", "org/sampler"})
+        rows = profile.chart_rows(groups)
+        self.assertEqual([row[2:] for row in rows], [(1, 0), (0, 1)])
 
     def test_incomplete_data_does_not_replace_the_profile(self):
         for pages in [[], [page()], [page(pull(1), more=True)], [{"errors": ["incomplete"]}]]:
@@ -63,10 +76,40 @@ class ProfileTests(unittest.TestCase):
             rows = profile.chart_rows(profile.public_pulls([page(*prs)]))
             self.assertEqual(rows[0][2:], expected)
 
-    def test_chart_preserves_labels_and_tie_order(self):
+    def test_equal_counts_use_latest_merge_across_pages(self):
+        pages = [
+            page(pull(3, repo="sgl-project/rbg", created_at="2026-04-01T00:00:00Z"),
+                 pull(2, "MERGED", "sgl-project/rbg", merged_at="2026-03-01T00:00:00Z"),
+                 pull(2, "MERGED", "org/new", merged_at="2026-02-01T00:00:00Z"), more=True),
+            page(pull(1, "MERGED", "org/new", merged_at="2026-03-01T00:00:01Z"),
+                 pull(1, "MERGED", "sgl-project/rbg")),
+        ]
+        rows = profile.chart_rows(profile.public_pulls(pages))
+        self.assertEqual([row[0] for row in rows], ["new", "RBG"])
+
+    def test_open_only_repositories_use_latest_creation_time(self):
+        prs = [pull(1, repo="sgl-project/rbg"), pull(1, repo="org/new"),
+               pull(2, repo="org/new", created_at="2026-03-01T00:00:00Z"),
+               pull(1, "MERGED", "org/older")]
+        rows = profile.chart_rows(profile.public_pulls([page(*prs)]))
+        self.assertEqual([row[0] for row in rows], ["older", "new", "RBG"])
+
+    def test_equal_timestamps_preserve_labels_and_tie_order(self):
         prs = [pull(1, repo=name) for name in ("org/new", "vllm-project/vllm", "sgl-project/sglang")]
+        prs.append(pull(2, repo="org/new"))
         rows = profile.chart_rows(profile.public_pulls([page(*prs)]))
         self.assertEqual([row[0] for row in rows], ["SGLang", "vLLM", "new"])
+
+    def test_merged_count_determines_order_before_grouping(self):
+        prs = [pull(n, repo="org/open-only") for n in range(1, 11)]
+        prs.extend(pull(1, "MERGED", repo=f"org/project-{i}") for i in range(7))
+        prs.append(pull(1, "MERGED", "org/project-7", merged_at="2026-02-01T00:00:00Z"))
+        prs.append(pull(1, "MERGED", "org/project-8"))
+        prs.append(pull(2, "MERGED", repo="org/project-8"))
+        rows = profile.chart_rows(profile.public_pulls([page(*prs)]))
+        self.assertEqual([row[0] for row in rows[:2]], ["project-8", "project-7"])
+        self.assertEqual([row[2] for row in rows[:-1]], [2] + [1] * 7)
+        self.assertEqual(rows[-1], ("2 more", "", 1, 10))
 
     def test_both_charts_count_every_pr_and_use_cached_icons(self):
         prs = [pull(1, repo=f"org/project-{i}") for i in range(12)] + [pull(2, "MERGED", repo="org/project-1")]

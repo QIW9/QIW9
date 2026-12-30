@@ -2,8 +2,10 @@
 
 import base64
 import json
+import re
 import subprocess
 from collections import defaultdict
+from datetime import datetime
 from html import escape
 from pathlib import Path
 from urllib.parse import urlparse
@@ -22,7 +24,6 @@ PROJECTS = {
     "oras-project/oras-go": "oras-go",
     "TencentBlueKing/bkmonitor-datalink": "bkmonitor-datalink",
     "apache/dubbo-kubernetes": "dubbo-kubernetes",
-    "apache/dubbo-go-samples": "dubbo-go-samples",
 }
 QUERY = """
 query($endCursor: String) {
@@ -31,7 +32,7 @@ query($endCursor: String) {
                  orderBy: {field: CREATED_AT, direction: DESC}) {
       pageInfo { hasNextPage endCursor }
       nodes {
-        number state
+        number state createdAt mergedAt
         repository { nameWithOwner visibility owner { avatarUrl(size: 56) } }
       }
     }
@@ -51,6 +52,8 @@ def public_pulls(pages):
             name = repo["nameWithOwner"]
             if repo["visibility"] != "PUBLIC" or name.lower().startswith("qiw9/"):
                 continue
+            if re.search(r"(^|[-_.])samples?($|[-_.])", name.rsplit("/", 1)[-1], re.IGNORECASE):
+                continue
             if pr["state"] in ("OPEN", "MERGED"):
                 groups[name][pr["number"]] = pr
     if not groups or pages[-1]["data"]["user"]["pullRequests"]["pageInfo"]["hasNextPage"]:
@@ -68,20 +71,28 @@ def stats_text(merged, opened):
 
 
 def chart_rows(groups):
+    totals = {name: counts(prs) for name, prs in groups.items()}
     priority = {name: i for i, name in enumerate(PROJECTS)}
-    ordered = sorted(groups, key=lambda name: (
-        -len(groups[name]), priority.get(name, len(priority)), name,
-    ))
+
+    def sort_key(name):
+        merged, _ = totals[name]
+        state, field = ("MERGED", "mergedAt") if merged else ("OPEN", "createdAt")
+        latest = max(
+            datetime.fromisoformat(pr[field]) for pr in groups[name].values() if pr["state"] == state
+        )
+        return -merged, -latest.timestamp(), priority.get(name, len(priority)), name
+
+    ordered = sorted(groups, key=sort_key)
     rows = []
     limit = 8 if len(ordered) > 9 else 9
     for name in ordered[:limit]:
         prs = groups[name]
         icon = next(iter(prs.values()))["repository"]["owner"]["avatarUrl"]
         label = PROJECTS.get(name, name.rsplit("/", 1)[-1])
-        rows.append((label, icon, *counts(prs)))
+        rows.append((label, icon, *totals[name]))
     other = ordered[len(rows):]
     if other:
-        merged, opened = zip(*(counts(groups[name]) for name in other))
+        merged, opened = zip(*(totals[name] for name in other))
         rows.append((f"{len(other)} more", "", sum(merged), sum(opened)))
     return rows
 
