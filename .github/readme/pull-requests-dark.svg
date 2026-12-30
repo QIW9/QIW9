@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="350" height="389" viewBox="0 0 350 389" role="img" aria-labelledby="title">
-<title id="title">Public pull requests · 34 merged · 21 open</title>
+<title id="title">Public pull requests · 35 merged · 20 open</title>
 <style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:13px;font-weight:600;fill:#f0f6fc}.stat{font-size:12px;font-weight:400;fill:#b1bac4;font-variant-numeric:tabular-nums}</style>
 <rect x=".5" y=".5" width="349" height="376" rx="9" fill="#0d1117" stroke="#30363d"/>
 <text x="16" y="26">Pull requests</text>
 <circle cx="176" cy="22" r="4" fill="#bc8cff"/>
-<text class="stat" x="186" y="26">34 merged</text>
+<text class="stat" x="186" y="26">35 merged</text>
 <circle cx="277" cy="22" r="4" fill="#3fb950"/>
-<text class="stat" x="287" y="26">21 open</text>
+<text class="stat" x="287" y="26">20 open</text>
 <path stroke="#30363d" d="M16 41.5H334"/>
 <clipPath id="icon"><rect width="24" height="24" rx="5"/></clipPath>
 <clipPath id="bar"><rect width="283" height="5" rx="2.5"/></clipPath>
@@ -14,11 +14,11 @@
 <rect width="24" height="24" fill="white" rx="5"/>
 <image width="24" height="24" clip-path="url(#icon)" data-url="https://avatars.githubusercontent.com/u/147780389?s=56&amp;v=4" href="data:image/png;base64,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"/>
 <text x="35" y="11">RBG</text>
-<text x="318" y="11" text-anchor="end" class="stat">17 merged · 3 open</text>
+<text x="318" y="11" text-anchor="end" class="stat">18 merged · 2 open</text>
 <g transform="translate(35 19)" clip-path="url(#bar)">
 <rect width="283" height="5" fill="#262d36"/>
 <rect width="283.00" height="5" fill="#3fb950"/>
-<rect width="240.55" height="5" fill="#bc8cff"/>
+<rect width="254.70" height="5" fill="#bc8cff"/>
 </g></g>
 <g transform="translate(16 90)">
 <rect width="24" height="24" fill="white" rx="5"/>
