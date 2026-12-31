@@ -12,7 +12,7 @@
 
 Hi 👋 I’m **QIW9**, a developer based in Shenzhen.
 
-I work on **LLM inference** and **cloud-native infrastructure**. I’m especially interested in how Kubernetes runs model workloads and how inference engines schedule requests.
+I’m passionate about **LLM inference** and **cloud-native infrastructure**, and currently expanding my knowledge of **AI data engineering** and related fields. I’m especially interested in how Kubernetes runs model workloads and how inference engines schedule requests.
 
 Outside of code, I’m into anime, Vocaloid, and Touhou Project.<br clear="left">
 
