@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="350" height="389" viewBox="0 0 350 389" role="img" aria-labelledby="title">
-<title id="title">Public pull requests · 37 merged · 23 open</title>
+<title id="title">Public pull requests · 37 merged · 22 open</title>
 <style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:13px;font-weight:600;fill:#f0f6fc}.stat{font-size:12px;font-weight:400;fill:#b1bac4;font-variant-numeric:tabular-nums}</style>
 <rect x=".5" y=".5" width="349" height="376" rx="9" fill="#0d1117" stroke="#30363d"/>
 <text x="16" y="26">Pull requests</text>
 <circle cx="176" cy="22" r="4" fill="#bc8cff"/>
 <text class="stat" x="186" y="26">37 merged</text>
 <circle cx="277" cy="22" r="4" fill="#3fb950"/>
-<text class="stat" x="287" y="26">23 open</text>
+<text class="stat" x="287" y="26">22 open</text>
 <path stroke="#30363d" d="M16 41.5H334"/>
 <clipPath id="icon"><rect width="24" height="24" rx="5"/></clipPath>
 <clipPath id="bar"><rect width="283" height="5" rx="2.5"/></clipPath>
@@ -94,10 +94,10 @@
 <rect width="24" height="24" fill="#262d36" rx="5"/>
 <text x="12" y="17" text-anchor="middle">···</text>
 <text x="35" y="11">7 more</text>
-<text x="318" y="11" text-anchor="end" class="stat">8 open</text>
+<text x="318" y="11" text-anchor="end" class="stat">7 open</text>
 <g transform="translate(35 19)" clip-path="url(#bar)">
 <rect width="283" height="5" fill="#262d36"/>
-<rect width="98.43" height="5" fill="#3fb950"/>
+<rect width="86.13" height="5" fill="#3fb950"/>
 <rect width="0.00" height="5" fill="#bc8cff"/>
 </g></g>
 </svg>
